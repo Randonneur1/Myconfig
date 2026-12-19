@@ -7,3 +7,6 @@ echo "$USER ALL=(ALL) NOPASSWD: SETENV: /usr/bin/happ" | sudo tee /etc/sudoers.d
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/Snowy-Fluffy/zapret.installer/refs/heads/main/installer.sh)"
 https://github.com/romanvht/ByeDPIAndroid/releases
 udisksctl loop-setup -r -f /home/andrew/Games/X-Plane\ 12/NoDVD\ Crack/No\ DVD\ for\ X-Plane\ 12\ Linux.iso
+
+printf 'ACTION=="add", SUBSYSTEM=="i2c", KERNEL=="i2c-ELAN06FA:00", TEST=="power/control", ATTR{power/control}="on"\nACTION=="add", SUBSYSTEM=="platform", KERNEL=="AMDI0010:00", TEST=="power/control", ATTR{power/control}="on"\n' | sudo tee /etc/udev/rules.d/99-touchpad-pm.rules >/dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=i2c --subsystem-match=platform && gsettings set org.gnome.desktop.peripherals.touchpad click-method 'areas'
+
